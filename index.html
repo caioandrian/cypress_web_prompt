@@ -52,6 +52,15 @@
       color: var(--text);
       transition: background 0.15s, border-color 0.15s;
     }
+    .nav-fixa__demo {
+      margin-left: auto;
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-fixa__demo:hover { background: rgba(61, 139, 253, 0.12); }
     .nav-fixa button:hover {
       background: rgba(61, 139, 253, 0.12);
       border-color: var(--accent);
@@ -183,6 +192,7 @@
     <span class="nav-fixa__label">Contexto</span>
     <button type="button" id="tab-bugbank" aria-pressed="true">bugbank</button>
     <button type="button" id="tab-saucedemo" aria-pressed="false">saucedemo</button>
+    <a class="nav-fixa__demo" href="demo/" data-test="link-demo">&#9654; Demo interativa + relatório</a>
   </nav>
 
   <main class="principal">

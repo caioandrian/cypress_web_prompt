@@ -4,6 +4,7 @@ const { beforeRunHook, afterRunHook } = require('cypress-mochawesome-reporter/li
 const exec = require('child_process').execSync;
 const fs = require('fs-extra');
 const path = require('path');
+const demoReport = require('../support/demoReport');
 const { mergeFiles } = require('junit-report-merger');
 
 function getConfigurationByFile(file) {
@@ -16,6 +17,8 @@ function getConfigurationByFile(file) {
 }
 
 module.exports = (on, config) => {
+  demoReport.register(on);
+
   on('before:browser:launch', (browser = {}, launchOptions) => {
     if (browser.family === 'chromium' && browser.name !== 'electron') {
       //launchOptions.args.push("--incognito");
@@ -40,6 +43,7 @@ module.exports = (on, config) => {
   });
 
   on('after:run', async (results) => {
+    demoReport.write(results);
     if (results) {
       fs.mkdirSync('cypress/run', { recursive: true });
       await fs.writeFile('cypress/run/results.json', JSON.stringify(results));

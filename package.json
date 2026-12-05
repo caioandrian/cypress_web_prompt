@@ -16,7 +16,11 @@
     "cy:all-tests": "npx cypress run --spec 'cypress/e2e/spec/exemplos/**.cy.js' --browser chrome --headless",
     "cypress:verify": "npx cypress verify",
     "update-packages": "npx npm-check-updates",
-    "test": "npx cypress run"
+    "test": "npx cypress run",
+    "serve:demo": "http-server app -p 5173 -c-1 --silent",
+    "cy:run-demo": "cross-env DEMO_REPORT=1 cypress run --spec \"cypress/e2e/demo/**/*.cy.js\"",
+    "test:demo": "start-server-and-test serve:demo http://localhost:5173 cy:run-demo",
+    "cy:open-demo": "start-server-and-test serve:demo http://localhost:5173 cy:open"
   },
   "keywords": [
     "cypress",
@@ -29,13 +33,16 @@
   "author": "Caio Andrian",
   "license": "MIT",
   "devDependencies": {
+    "cross-env": "^10.1.0",
     "cypress": "^15.14.1",
     "cypress-mochawesome-reporter": "^3.8.2",
     "fs-extra": "^11.2.0",
+    "http-server": "^14.1.1",
     "junit-report-merger": "^9.0.3",
     "mochawesome": "^7.1.3",
     "mochawesome-merge": "^4.3.0",
-    "mochawesome-report-generator": "^6.2.0"
+    "mochawesome-report-generator": "^6.2.0",
+    "start-server-and-test": "^3.0.13"
   },
   "dependencies": {
     "mocha": "^11.3.0",

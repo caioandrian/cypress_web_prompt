@@ -6,6 +6,11 @@ on:
     paths:
       - index.html
       - videos/**
+      - app/**
+      - cypress/**
+      - package.json
+      - package-lock.json
+      - cypress.config.js
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -19,26 +24,50 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # Suíte demo (E2E + mock de API). cy.prompt roda em fallback data-test (sem IA no CI).
+      # Gera app/report/results.json; falhas não bloqueiam a publicação do relatório.
+      - name: Rodar suíte demo
+        run: npm run test:demo
+        continue-on-error: true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cypress-reports
+          path: cypress/reports
+          if-no-files-found: ignore
 
       - name: Montar site estático
         run: |
           mkdir -p _site
           cp index.html _site/
           cp -r videos _site/
+          cp -r app _site/demo
 
       - name: Upload do artefacto Pages
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Publicar site
         id: deployment
         uses: actions/deploy-pages@v4

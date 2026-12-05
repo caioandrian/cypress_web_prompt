@@ -95,3 +95,13 @@ O projeto usa **cypress-mochawesome-reporter** e **JUnit** (configuração em `c
 ## Licença
 
 MIT — ver [LICENSE](LICENSE).
+
+## Demo interativa (E2E funcional + mock de API)
+
+Publicada em https://caioandrian.github.io/cypress_web_prompt/demo/ (a página de cenários continua na raiz).
+
+- `app/` — demo (Loja, Banco, Fórum) com dados de `app/api/*.json`; todos os elementos usam `data-test`.
+- `cypress/e2e/demo/` — specs E2E com `cy.intercept` (sucesso, lista vazia, HTTP 500, atraso) e fixtures em `cypress/fixtures/demo/`.
+- `cypress/e2e/demo/prompt.cy.js` — cenários em linguagem natural com `cy.passos()`: usa `cy.prompt` com `--env USE_PROMPT=true` (requer login no Cypress Cloud) e fallback por `data-test` no CI.
+- `npm run test:demo` — sobe a demo em `localhost:5173`, roda a suíte e gera `app/report/results.json`, exibido na aba **Cypress**.
+- `.github/workflows/pages.yml` — roda a suíte e publica a página + `demo/` no GitHub Pages.
